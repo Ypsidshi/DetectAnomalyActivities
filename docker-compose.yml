@@ -1,0 +1,12 @@
+services:
+  anomaly-detection:
+    build: .
+    image: detect-anomaly:latest
+    environment:
+      ADA_N_USERS: 60
+      ADA_PERIOD_DAYS: 30
+      ADA_CONTAMINATION: 0.1
+    volumes:
+      # The SQLite database and the JSON/CSV reports land here.
+      - ./data:/data
+    command: ["run"]

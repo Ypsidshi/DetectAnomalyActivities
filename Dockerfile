@@ -1,25 +1,27 @@
-# Используем полный Python образ — чтобы не было "python: not found"
-FROM python:3.9
+# Slim base keeps the image small; wheels for pandas/scikit-learn are prebuilt.
+FROM python:3.12-slim
 
-# Устанавливаем рабочую директорию
-# Все файлы будут в /app/src
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    ADA_DB_PATH=/data/logs.db \
+    ADA_REPORT_DIR=/data/reports
+
 WORKDIR /app
 
-# Копируем только requirements.txt сначала (для кэширования слоёв)
-COPY requirements.txt .
-
-# Устанавливаем зависимости
+# Dependencies first so the layer is cached across code changes.
+COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Копируем весь код (включая папку src)
-COPY . .
+COPY pyproject.toml README.md ./
+COPY src ./src
+RUN pip install --no-cache-dir --no-deps .
 
-# Переходим в папку с кодом
-WORKDIR /app/src
+# Run as a non-root user; /data is the only writable path the app needs.
+RUN useradd --create-home --uid 1000 appuser \
+    && mkdir -p /data \
+    && chown -R appuser:appuser /data
+USER appuser
+VOLUME ["/data"]
 
-# === ВАЖНО: Как запускать? ===
-# 1. Сначала создаём БД: python CreateDbRecors.py
-# 2. Потом анализируем: python DetectAnomalyActivity.py
-
-# Запускаем оба скрипта последовательно
-CMD ["sh", "-c", "python CreateDbRecors.py && python DetectAnomalyActivity.py"]
+ENTRYPOINT ["python", "-m", "anomaly_detection"]
+CMD ["run"]
