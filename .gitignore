@@ -1,59 +1,38 @@
-# Базы данных и логи
+# Databases and reports produced at runtime
 *.db
 *.sqlite
+*.sqlite3
 *.log
+reports/
 
-# Python-specific
-*.pyc
+# Python
 __pycache__/
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
-.pytest_cache/
-
-# Виртуальные окружения и зависимости
-.env
-.env.local
+*.py[cod]
 *.egg-info/
-dist/
 build/
-eggs/
-parts/
-var/
-wheels/
-*.manifest
-*.spec
+dist/
+.eggs/
 
-# IDE и редакторы
-.idea/          # Для PyCharm/IntelliJ
-.vscode/        # Для VS Code
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Test & lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# IDE / editors
+.idea/
+.vscode/
 *.swp
-*.swo
 *~
-.DS_Store      # macOS
-Thumbs.db       # Windows
 
-# Тестовые данные или большие файлы
-data/
-test_data/
-*.csv           # Если генерируешь большие CSV для тестов
-*.jsonl         # Большие логи
-
-# Другие
-*.bak
-*.tmp
-*.temp
+# OS
+.DS_Store
+Thumbs.db
