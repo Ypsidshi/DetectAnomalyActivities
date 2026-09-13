@@ -3,9 +3,9 @@ from __future__ import annotations
 from datetime import timedelta
 
 import pytest
-from tests.conftest import ANCHOR, events_for, make_events
 
 from anomaly_detection.features import FEATURE_COLUMNS, build_user_features, enrich_events
+from tests.conftest import ANCHOR, events_for, make_events
 
 
 def test_enrich_rejects_empty_input(rules_config):

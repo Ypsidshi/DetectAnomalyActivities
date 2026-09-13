@@ -1,4 +1,5 @@
 -r requirements.txt
 pytest>=7.4
 pytest-cov>=4.1
-ruff>=0.5
+# Pinned: a new ruff release must not turn the badge red on its own.
+ruff==0.16.7

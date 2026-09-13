@@ -3,8 +3,6 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import timedelta
 
-from tests.conftest import ANCHOR, events_for
-
 from anomaly_detection.rules import (
     ALL_RULES,
     RULE_BURST,
@@ -18,6 +16,7 @@ from anomaly_detection.rules import (
     off_hours_activity,
     summarise,
 )
+from tests.conftest import ANCHOR, events_for
 
 
 def test_burst_fires_only_above_the_threshold(enrich, rules_config):
